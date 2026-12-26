@@ -1,106 +1,69 @@
-# Sin Luz — v1.1
-Prototipo original de plataformas 2D · Godot 4.8 · GDScript
+<div align="center">
 
-## Ejecutar
-Importar project.godot desde el administrador de proyectos de Godot y pulsar F5.
+# ⚡ Sin Luz
 
-- ← / →: caminar.
-- Espacio: saltar.
-- X: usar la llave inglesa frente al personaje para desactivar robots.
-- F: encender o apagar la linterna.
-- E: interactuar con el generador, la puerta, los relés o el panel, si estás cerca.
-- R: volver al punto de inicio solamente si estás apoyado en el suelo, conservando vida y fusibles.
-- M: silenciar o reactivar todos los sonidos.
-- Esc: abrir/cerrar la pausa; desde allí podés configurar el volumen o volver al menú.
-- F8 y luego F5 desde el editor: reiniciar toda la partida.
+**Córdoba, una tarde de verano. Mañana tenés un parcial y se corta la luz.<br>Las cuadrillas de EPAC están todas ocupadas... así que vas a tener que arreglarla vos.**
 
-## Misión
-Recuperar tres fusibles, llegar al generador y presionar E para restaurar
-la iluminación. Esperar a que las lámparas terminen de encenderse, caminar
-hasta la salida y pulsar E. La puerta lleva a la sala de control, el segundo nivel.
+<a href="https://miglierinicarlos.itch.io/sin-luz"><img src="docs/portada.png" alt="Portada de Sin Luz: el protagonista con casco alumbra a un robot frente al atardecer de Córdoba" width="480"></a>
 
-En la sala de control hay cuatro relés apagados. Levantá la perilla de cada uno
-con E; quedan encendidos. Con los cuatro en ON, acercate al panel final y presioná E para verificar
-el circuito. Los peligros restantes se neutralizan al completar la misión.
+### [▶ Jugar gratis en el navegador](https://miglierinicarlos.itch.io/sin-luz)
 
-En la sala de turbinas hay que tener las tres girando a la vez, pero cada una se
-frena sola a los 25 segundos. Sirve cualquier orden. Al lograrlo aparece
-la pantalla final.
+En compu con teclado, o en el celular con la pantalla horizontal.
 
-## Combate y vida
-Tres robots patrullan en los tres sectores. Se pueden evitar saltando o
-desactivar con la llave inglesa (X, apuntando hacia el robot cercano).
-Las tres zonas eléctricas tienen un ciclo de advertencia y descarga.
-El contacto activo resta un corazón, con protección temporal de 1,1 s.
-Caer en un hueco también cuesta un corazón. Al quedarse sin vida, se vuelve
-al inicio con los tres corazones; los fusibles y robots desactivados se
-conservan. Restaurar la energía neutraliza los peligros restantes.
+`v1.1` · `Godot 4.8` · `GDScript`
 
-## Cambios v1.1
-- Escalones separados de las plataformas altas: desde cualquier punto de los tres niveles se puede volver.
-- Enemigos nuevos: Correcaminos (embiste), Dron (vuela) y Lanzador (tira tuercas).
-- Nueva imagen en la pantalla final.
-- Cuarteto original en 8 bits en el nivel 3 y el final; el resto sigue con la música tranquila.
+</div>
 
-## Cambios v1.0
-- Controles táctiles: aparecen solos en celulares o al tocar la pantalla.
-- Botón Saltar en la intro. Exportación web (preset Web).
+## El juego
 
-## Cambios v0.9
-- Intro ilustrada: un estudiante de ingeniería cordobés se queda sin luz (Esc la saltea).
-- Nivel 2 simplificado: levantar la perilla de los cuatro relés, sin compuertas lógicas.
-- Nivel 3: sala de turbinas contra el tiempo.
-- Carteles de EPAC, empresa ficticia con logo propio, en la intro y los tres niveles.
+Plataformas 2D en pixel art con tres niveles, enemigos con comportamientos distintos, música original en 8 bits y humor cordobés. Total, Electrónica Digital la aprobaste... con 4.
 
-## Cambios v0.8
-- Condiciones del nivel 2 en lenguaje claro, siempre visibles y con su estado.
-- Los relés empiezan en A=0, B=0, C=1: tocar los tres ya no resuelve el circuito.
-- El objetivo del nivel 1 indica ir a la salida después de activar el generador.
-- El pie de pantalla explica que X golpea robots; el menú presenta la historia.
-- Pantalla final con opciones para volver al menú o jugar de nuevo.
-- Música original en bucle, con volumen propio en Configuración.
+| | |
+|:---:|:---:|
+| ![Escena de la intro con el protagonista frente a la central](docs/intro.png) | ![Nivel 1: la central a oscuras](docs/nivel-1.png) |
+| **La intro** | **Nivel 1 · Central:** encontrá los tres fusibles |
+| ![Nivel 2: sala de control con relés y un Correcaminos](docs/nivel-2.png) | ![Nivel 3: turbinas girando](docs/nivel-3.png) |
+| **Nivel 2 · Control:** levantá la perilla de los cuatro relés | **Nivel 3 · Turbinas:** las tres girando a la vez, contra el tiempo |
 
-## Cambios v0.7
-- Técnico original rediseñado en pixel art con 15 poses: dos de reposo,
-  ocho de marcha, dos de salto/caída y tres de ataque con la llave.
-- Arquitectura, tuberías, motores, válvulas, consolas y rejillas renovados.
-- Dos capas de fondo con efecto parallax, polvo, vapor, luces de estado
-  intermitentes suaves y partículas al caminar o aterrizar.
-- Fundidos de entrada al iniciar o cambiar de escena (no bloquean controles).
-- Ambiente de ventilación original en bucle, junto con la maquinaria;
-  conserva el control de volumen Ambiente.
-- La secuencia de encendido de las lámparas respeta la pausa.
-- Las dos misiones, mapas físicos, controles, vida y enemigos permanecen.
-- Todavía no hay nuevas misiones, guardado ni exportación independiente.
+## Controles
 
-## Cambios v0.6
-- Menú inicial original, con Jugar, Configuración y Salir.
-- Pausa con Esc en ambos niveles, y confirmación antes de abandonar la partida.
-- Volumen independiente para audio general, efectos y maquinaria.
-  Las preferencias se conservan en user://ajustes.cfg al ejecutar con interfaz gráfica.
-- Segunda misión completa: tres relés, operadores XOR y AND, panel de verificación,
-  plataformas, robots y descargas, con gráficos originales.
-- Se conserva el comportamiento de la primera misión y las reglas de v0.5.1.
-- No hay guardado de progreso ni exportables independientes todavía.
+| Acción | Teclado | Celular |
+|---|---|---|
+| Caminar | Flechas ← → | Flechas en pantalla |
+| Saltar | Espacio | SALTAR |
+| Usar (generador, puerta, relés, panel, turbinas) | E | E |
+| Golpear con la llave inglesa | X | X |
+| Linterna | F | F |
+| Pausa y volumen | Esc | II |
+| Volver al inicio del nivel | R | – |
+| Silenciar | M | – |
 
-## Cambios v0.5.1
-- Robots 02 y 03 reubicados a (1060, 516) y (1870, 516) respectivamente:
-  ahora se puede acceder a ellos caminando desde ambos lados.
-- R funciona solo cuando el jugador está sobre el suelo: no evita la penalización por caer.
-- Efectos sonoros con hasta +6 dB de ganancia respecto a v0.5, limitados a +3 dB
-  de volumen por reproductor. Ambiente de maquinaria de -15 a -6 dB.
-- Se mantiene la decisión de conservar fusibles y recuperar corazones tras la derrota.
-- Nueva prueba automatizada de accesibilidad de los tres robots y control R.
+## Enemigos y peligros
 
-## Cambios v0.5
-- Tres corazones y daño por contacto/caída; HUD de vida.
-- Robots patrulleros y defensa con animación de llave inglesa.
-- Descargas intermitentes con aviso visual.
-- Ocho efectos sonoros originales sintetizados, sin música.
-- Salida bloqueada hasta restaurar la energía y nuevo escenario de control.
-- Conservación de las ocho lámparas en cascada, paredes y misión de v0.4.1.
+| | Qué hace | Cómo zafar |
+|---|---|---|
+| **Robot** | Patrulla de un lado al otro | Saltalo o pegale |
+| **Correcaminos** | Si te ve, embiste más rápido de lo que corrés | Avisa con la luz: saltá a tiempo |
+| **Dron** | Vuela y te sigue, subiendo y bajando | Pasá por abajo cuando sube |
+| **Lanzador** | Te apunta y tira tuercas | Saltalas o rompelas con la llave |
+| **Descarga eléctrica** | Se prende y se apaga en ciclos | Esperá a que se apague |
 
-## Estructura
+Tenés tres corazones. Los golpes y las caídas restan uno; si te quedás sin ninguno, volvés al inicio del nivel sin perder lo que ya hiciste (las turbinas, eso sí, siguen corriendo).
+
+## Abrir el proyecto
+
+1. Instalá [Godot 4.8](https://godotengine.org/download).
+2. Cloná el repositorio:
+   ```bash
+   git clone https://github.com/miglierinicarlos/sin-luz.git
+   ```
+3. En Godot, **Importar** → elegí `project.godot` → **F5**.
+
+Para generar la versión web: **Proyecto → Exportar → Web** (el preset ya está incluido).
+
+<details>
+<summary><b>Estructura del código</b></summary>
+
 - jugador.tscn / jugador.gd: movimiento, salto, cámara, vida, herramienta, linterna.
 - nivel_01.tscn / nivel.gd: central eléctrica, misión y HUD.
 - fusible.tscn / fusible.gd: objetos coleccionables.
@@ -122,22 +85,34 @@ conservan. Restaurar la energía neutraliza los peligros restantes.
 - assets/: gráficos originales en PNG.
 - tests/: pruebas automatizadas.
 
-## Pruebas
-Desde la carpeta del proyecto, con Godot disponible en el PATH:
+</details>
 
-    godot --headless --editor --import --quit
-    godot --headless --script res://tests/prueba_fisica.gd
-    godot --headless --script res://tests/prueba_mision.gd
-    godot --headless --script res://tests/prueba_combate.gd
-    godot --headless --script res://tests/prueba_alcance.gd
-    godot --headless --script res://tests/prueba_interfaz.gd
-    godot --headless --script res://tests/prueba_control.gd
-    godot --headless --script res://tests/prueba_visual.gd
-    godot --headless --fixed-fps 60 --script res://tests/prueba_turbinas.gd
-    godot --headless --script res://tests/prueba_tactil.gd
-    godot --headless --fixed-fps 60 --script res://tests/prueba_vuelta.gd
-    godot --headless --fixed-fps 60 --script res://tests/prueba_enemigos.gd
+<details>
+<summary><b>Pruebas automáticas</b></summary>
 
-La reproducción de audio se omite intencionalmente al ejecutar Godot en
-modo headless; la prueba verifica que los WAV se importan y tienen
-duración válida. La experiencia audiovisual y la persistencia entre sesiones gráficas se deben probar en el editor.
+Son 11 y usan la física y los controles reales del juego. En una de ellas, un jugador automático completa el nivel 3 en los seis órdenes posibles. Desde la carpeta del proyecto, con `godot` en el PATH:
+
+```bash
+godot --headless --editor --import --quit
+godot --headless --script res://tests/prueba_fisica.gd
+godot --headless --script res://tests/prueba_mision.gd
+godot --headless --script res://tests/prueba_combate.gd
+godot --headless --script res://tests/prueba_alcance.gd
+godot --headless --script res://tests/prueba_interfaz.gd
+godot --headless --script res://tests/prueba_control.gd
+godot --headless --script res://tests/prueba_visual.gd
+godot --headless --fixed-fps 60 --script res://tests/prueba_turbinas.gd
+godot --headless --script res://tests/prueba_tactil.gd
+godot --headless --fixed-fps 60 --script res://tests/prueba_vuelta.gd
+godot --headless --fixed-fps 60 --script res://tests/prueba_enemigos.gd
+```
+
+En modo headless no se reproduce audio: las pruebas solo verifican que las pistas existan y que se elija la correcta.
+
+</details>
+
+El historial completo de versiones está en [CHANGELOG.md](CHANGELOG.md).
+
+---
+
+Historia y empresa ficticias. Cualquier parecido con un corte de luz real es pura coincidencia. 😄
