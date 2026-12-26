@@ -1,0 +1,20 @@
+# Caché de Godot
+.godot/
+
+# Exportaciones
+build/
+builds/
+exports/
+dist/
+*.zip
+*.pck
+
+# Credenciales
+.env
+.env.*
+export_credentials.cfg
+
+# Archivos temporales
+*.tmp
+*.log
+*~

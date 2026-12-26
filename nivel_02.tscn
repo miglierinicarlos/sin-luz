@@ -1,0 +1,401 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://robot_rapido.tscn" id="r_rapido"]
+[ext_resource type="PackedScene" path="res://robot_dron.tscn" id="r_dron"]
+[ext_resource type="PackedScene" path="res://robot_lanzador.tscn" id="r_lanzador"]
+[ext_resource type="Texture2D" path="res://assets/logo_epac.png" id="epac"]
+[ext_resource type="Script" path="res://nivel_02.gd" id="1"]
+[ext_resource type="PackedScene" path="res://jugador.tscn" id="2"]
+[ext_resource type="Texture2D" path="res://assets/sala_control_extendida.png" id="fondo"]
+[ext_resource type="Script" path="res://sonido.gd" id="sonido"]
+[ext_resource type="PackedScene" path="res://rele.tscn" id="rele"]
+[ext_resource type="PackedScene" path="res://robot.tscn" id="robot"]
+[ext_resource type="PackedScene" path="res://descarga.tscn" id="descarga"]
+[ext_resource type="Texture2D" path="res://assets/generador.png" id="panel"]
+[ext_resource type="Texture2D" path="res://assets/luz_radial.png" id="radial"]
+[ext_resource type="Texture2D" path="res://assets/corazon.png" id="heart"]
+[ext_resource type="PackedScene" path="res://pausa.tscn" id="pause"]
+[ext_resource type="Texture2D" path="res://assets/metal_140x20.png" id="tex_140x20"]
+[ext_resource type="Texture2D" path="res://assets/metal_160x20.png" id="tex_160x20"]
+[ext_resource type="Texture2D" path="res://assets/metal_560x40.png" id="tex_560x40"]
+[ext_resource type="Texture2D" path="res://assets/metal_620x40.png" id="tex_620x40"]
+[ext_resource type="Texture2D" path="res://assets/metal_625x40.png" id="tex_625x40"]
+
+[ext_resource type="Texture2D" path="res://assets/sala_control_extendida_profundo.png" id="profundo"]
+[ext_resource type="Script" path="res://decoracion.gd" id="decoracion"]
+[ext_resource type="Script" path="res://transicion.gd" id="transicion"]
+
+[sub_resource type="RectangleShape2D" id="rect_140x20"]
+size = Vector2(140, 20)
+
+[sub_resource type="RectangleShape2D" id="rect_160x20"]
+size = Vector2(160, 20)
+
+[sub_resource type="RectangleShape2D" id="rect_560x40"]
+size = Vector2(560, 40)
+
+[sub_resource type="RectangleShape2D" id="rect_620x40"]
+size = Vector2(620, 40)
+
+[sub_resource type="RectangleShape2D" id="rect_625x40"]
+size = Vector2(625, 40)
+
+[sub_resource type="RectangleShape2D" id="wall"]
+size = Vector2(20, 1000)
+
+[node name="Nivel02" type="Node2D"]
+texture_filter = 1
+script = ExtResource("1")
+
+[node name="Decoracion" type="Node2D" parent="."]
+z_index = -5
+script = ExtResource("decoracion")
+ancho = 1920
+sala_control = true
+
+[node name="FondoProfundo" type="Sprite2D" parent="Decoracion"]
+z_as_relative = false
+z_index = -20
+position = Vector2(0, 190)
+texture = ExtResource("profundo")
+centered = false
+
+[node name="Fondo" type="Sprite2D" parent="."]
+z_index = -10
+position = Vector2(0, 190)
+texture = ExtResource("fondo")
+centered = false
+
+[node name="Jugador" parent="." instance=ExtResource("2")]
+position = Vector2(100, 490)
+z_index = 2
+
+[node name="Sonido" type="Node" parent="." groups=["audio"]]
+script = ExtResource("sonido")
+
+[node name="ParedIzquierda" type="StaticBody2D" parent="."]
+position = Vector2(-10, 300)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ParedIzquierda"]
+shape = SubResource("wall")
+
+[node name="ParedDerecha" type="StaticBody2D" parent="."]
+position = Vector2(1930, 300)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ParedDerecha"]
+shape = SubResource("wall")
+
+[node name="Suelo" type="StaticBody2D" parent="."]
+position = Vector2(310, 550)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Suelo"]
+shape = SubResource("rect_620x40")
+[node name="Metal" type="Sprite2D" parent="Suelo"]
+texture = ExtResource("tex_620x40")
+
+[node name="Suelo02" type="StaticBody2D" parent="."]
+position = Vector2(987.5, 550)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Suelo02"]
+shape = SubResource("rect_625x40")
+[node name="Metal" type="Sprite2D" parent="Suelo02"]
+texture = ExtResource("tex_625x40")
+
+[node name="Suelo03" type="StaticBody2D" parent="."]
+position = Vector2(1640, 550)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Suelo03"]
+shape = SubResource("rect_560x40")
+[node name="Metal" type="Sprite2D" parent="Suelo03"]
+texture = ExtResource("tex_560x40")
+
+[node name="Plataforma01" type="StaticBody2D" parent="."]
+position = Vector2(250, 500)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plataforma01"]
+shape = SubResource("rect_160x20")
+[node name="Metal" type="Sprite2D" parent="Plataforma01"]
+texture = ExtResource("tex_160x20")
+
+[node name="Plataforma02" type="StaticBody2D" parent="."]
+position = Vector2(430, 455)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plataforma02"]
+shape = SubResource("rect_140x20")
+[node name="Metal" type="Sprite2D" parent="Plataforma02"]
+texture = ExtResource("tex_140x20")
+
+[node name="Plataforma03" type="StaticBody2D" parent="."]
+position = Vector2(825, 500)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plataforma03"]
+shape = SubResource("rect_140x20")
+[node name="Metal" type="Sprite2D" parent="Plataforma03"]
+texture = ExtResource("tex_140x20")
+
+[node name="Plataforma04" type="StaticBody2D" parent="."]
+position = Vector2(995, 455)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plataforma04"]
+shape = SubResource("rect_140x20")
+[node name="Metal" type="Sprite2D" parent="Plataforma04"]
+texture = ExtResource("tex_140x20")
+
+[node name="Plataforma05" type="StaticBody2D" parent="."]
+position = Vector2(1520, 500)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plataforma05"]
+shape = SubResource("rect_160x20")
+[node name="Metal" type="Sprite2D" parent="Plataforma05"]
+texture = ExtResource("tex_160x20")
+
+[node name="Plataforma06" type="StaticBody2D" parent="."]
+position = Vector2(1180, 410)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plataforma06"]
+shape = SubResource("rect_140x20")
+[node name="Metal" type="Sprite2D" parent="Plataforma06"]
+texture = ExtResource("tex_140x20")
+
+[node name="Reles" type="Node2D" parent="."]
+
+[node name="A" parent="Reles" instance=ExtResource("rele")]
+position = Vector2(430, 427)
+identificador = "A"
+
+[node name="B" parent="Reles" instance=ExtResource("rele")]
+position = Vector2(995, 427)
+identificador = "B"
+
+[node name="C" parent="Reles" instance=ExtResource("rele")]
+position = Vector2(1180, 382)
+identificador = "C"
+
+[node name="D" parent="Reles" instance=ExtResource("rele")]
+position = Vector2(1520, 472)
+identificador = "D"
+
+[node name="Robots" type="Node2D" parent="."]
+
+[node name="Robot01" parent="Robots" instance=ExtResource("r_dron")]
+position = Vector2(555, 478)
+amplitud = 50.0
+rapidez = 45.0
+
+[node name="Robot02" parent="Robots" instance=ExtResource("r_rapido")]
+position = Vector2(1180, 516)
+amplitud = 85.0
+rapidez = 40.0
+
+[node name="Robot03" parent="Robots" instance=ExtResource("r_lanzador")]
+position = Vector2(1740, 516)
+amplitud = 0.0
+rapidez = 0.0
+
+[node name="Descargas" type="Node2D" parent="."]
+
+[node name="Descarga01" parent="Descargas" instance=ExtResource("descarga")]
+position = Vector2(720, 515)
+fase_inicial = 0.6
+
+[node name="Descarga02" parent="Descargas" instance=ExtResource("descarga")]
+position = Vector2(1600, 515)
+fase_inicial = 1.5
+
+[node name="PanelControl" type="Node2D" parent="."]
+position = Vector2(1830, 506)
+z_index = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="PanelControl"]
+texture = ExtResource("panel")
+hframes = 2
+
+[node name="Luz" type="PointLight2D" parent="PanelControl"]
+texture = ExtResource("radial")
+texture_scale = 0.75
+energy = 0.60
+color = Color(1, 0.61, 0.3, 1)
+
+[node name="Cartel" type="Label" parent="PanelControl"]
+offset_left = -48.0
+offset_top = -44.0
+offset_right = 48.0
+theme_override_colors/font_color = Color(0.93, 0.80, 0.53, 1)
+theme_override_font_sizes/font_size = 11
+horizontal_alignment = 1
+text = "PANEL FINAL"
+
+[node name="LogoEpac1" type="Sprite2D" parent="."]
+z_index = -9
+position = Vector2(640, 364)
+texture = ExtResource("epac")
+modulate = Color(0.72, 0.78, 0.76, 1)
+
+[node name="LogoEpac2" type="Sprite2D" parent="."]
+z_index = -9
+position = Vector2(1700, 364)
+texture = ExtResource("epac")
+modulate = Color(0.72, 0.78, 0.76, 1)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Barra" type="ColorRect" parent="HUD"]
+offset_right = 640.0
+offset_bottom = 48.0
+mouse_filter = 2
+color = Color(0.035, 0.065, 0.09, 0.96)
+
+[node name="Titulo" type="Label" parent="HUD"]
+offset_left = 12.0
+offset_top = 3.0
+theme_override_colors/font_color = Color(0.93, 0.76, 0.39, 1)
+theme_override_font_sizes/font_size = 16
+text = "SIN LUZ"
+
+[node name="Sector" type="Label" parent="HUD"]
+offset_left = 12.0
+offset_top = 23.0
+theme_override_font_sizes/font_size = 10
+text = "CONTROL / NIVEL 02"
+
+[node name="Objetivo" type="Label" parent="HUD"]
+offset_left = 146.0
+offset_top = 4.0
+offset_right = 372.0
+theme_override_font_sizes/font_size = 13
+text = "Encendé los cuatro relés"
+
+[node name="Entradas" type="Label" parent="HUD"]
+offset_left = 146.0
+offset_top = 25.0
+theme_override_colors/font_color = Color(0.78, 0.86, 0.84, 1)
+theme_override_font_sizes/font_size = 11
+text = "Levantá la perilla de cada uno"
+
+[node name="LuzA" type="ColorRect" parent="HUD"]
+offset_left = 378.0
+offset_top = 11.0
+offset_right = 425.0
+offset_bottom = 37.0
+mouse_filter = 2
+
+[node name="Interior" type="ColorRect" parent="HUD/LuzA"]
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 45.0
+offset_bottom = 24.0
+mouse_filter = 2
+
+[node name="Texto" type="Label" parent="HUD/LuzA"]
+offset_top = 4.0
+offset_right = 47.0
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+text = "A"
+
+[node name="LuzB" type="ColorRect" parent="HUD"]
+offset_left = 429.0
+offset_top = 11.0
+offset_right = 476.0
+offset_bottom = 37.0
+mouse_filter = 2
+
+[node name="Interior" type="ColorRect" parent="HUD/LuzB"]
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 45.0
+offset_bottom = 24.0
+mouse_filter = 2
+
+[node name="Texto" type="Label" parent="HUD/LuzB"]
+offset_top = 4.0
+offset_right = 47.0
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+text = "B"
+
+[node name="LuzC" type="ColorRect" parent="HUD"]
+offset_left = 480.0
+offset_top = 11.0
+offset_right = 527.0
+offset_bottom = 37.0
+mouse_filter = 2
+
+[node name="Interior" type="ColorRect" parent="HUD/LuzC"]
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 45.0
+offset_bottom = 24.0
+mouse_filter = 2
+
+[node name="Texto" type="Label" parent="HUD/LuzC"]
+offset_top = 4.0
+offset_right = 47.0
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+text = "C"
+
+[node name="LuzD" type="ColorRect" parent="HUD"]
+offset_left = 531.0
+offset_top = 11.0
+offset_right = 578.0
+offset_bottom = 37.0
+mouse_filter = 2
+
+[node name="Interior" type="ColorRect" parent="HUD/LuzD"]
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 45.0
+offset_bottom = 24.0
+mouse_filter = 2
+
+[node name="Texto" type="Label" parent="HUD/LuzD"]
+offset_top = 4.0
+offset_right = 47.0
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+text = "D"
+
+[node name="Corazones" type="Node2D" parent="HUD"]
+position = Vector2(594, 27)
+
+[node name="Corazon1" type="Sprite2D" parent="HUD/Corazones"]
+texture = ExtResource("heart")
+position = Vector2(0, 0)
+hframes = 2
+
+[node name="Corazon2" type="Sprite2D" parent="HUD/Corazones"]
+texture = ExtResource("heart")
+position = Vector2(15, 0)
+hframes = 2
+
+[node name="Corazon3" type="Sprite2D" parent="HUD/Corazones"]
+texture = ExtResource("heart")
+position = Vector2(30, 0)
+hframes = 2
+
+[node name="FondoAviso" type="ColorRect" parent="HUD"]
+offset_left = 90.0
+offset_top = 54.0
+offset_right = 550.0
+offset_bottom = 78.0
+mouse_filter = 2
+color = Color(0.035, 0.065, 0.09, 0.93)
+
+[node name="Aviso" type="Label" parent="HUD"]
+offset_left = 90.0
+offset_top = 57.0
+offset_right = 550.0
+theme_override_colors/font_color = Color(0.97, 0.84, 0.58, 1)
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+text = ""
+
+[node name="Pie" type="ColorRect" parent="HUD"]
+offset_top = 339.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.035, 0.065, 0.09, 0.91)
+
+[node name="Controles" type="Label" parent="HUD"]
+offset_left = 12.0
+offset_top = 341.0
+offset_right = 628.0
+theme_override_font_sizes/font_size = 11
+horizontal_alignment = 1
+text = "Flechas Mover  Espacio Saltar  X Golpear robots  E Interactuar  F Linterna  ESC Pausa  M Sonido"
+
+[node name="Pausa" parent="." instance=ExtResource("pause")]
+
+[node name="Transicion" type="CanvasLayer" parent="."]
+script = ExtResource("transicion")

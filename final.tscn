@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://final.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/final.png" id="2"]
+
+[ext_resource type="Script" path="res://transicion.gd" id="transicion"]
+
+[node name="Final" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Fondo" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+texture_filter = 1
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Subtitulo" type="Label" parent="."]
+offset_left = 14.0
+offset_top = 291.0
+theme_override_colors/font_color = Color(0.99, 0.93, 0.72, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.06, 0.09, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 11
+text = "Ahora sí: a estudiar para el parcial."
+
+[node name="Botones" type="HBoxContainer" parent="."]
+offset_left = 12.0
+offset_top = 316.0
+offset_right = 226.0
+offset_bottom = 350.0
+theme_override_constants/separation = 6
+
+[node name="Menu" type="Button" parent="Botones"]
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+text = "Volver al menú"
+
+[node name="Repetir" type="Button" parent="Botones"]
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+text = "Jugar de nuevo"
+
+[node name="Transicion" type="CanvasLayer" parent="."]
+script = ExtResource("transicion")

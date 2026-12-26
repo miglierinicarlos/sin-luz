@@ -1,0 +1,80 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://menu.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/menu_central.png" id="2"]
+[ext_resource type="PackedScene" path="res://ajustes_panel.tscn" id="3"]
+
+[ext_resource type="Script" path="res://transicion.gd" id="transicion"]
+
+[node name="Menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Fondo" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+texture_filter = 1
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Titulo" type="Label" parent="."]
+offset_left = 32.0
+offset_top = 32.0
+theme_override_colors/font_color = Color(0.94, 0.79, 0.47, 1)
+theme_override_font_sizes/font_size = 48
+text = "SIN LUZ"
+
+[node name="Subtitulo" type="Label" parent="."]
+offset_left = 36.0
+offset_top = 90.0
+theme_override_colors/font_color = Color(0.77, 0.84, 0.85, 1)
+theme_override_font_sizes/font_size = 14
+text = "Se cortó la luz y no viene nadie.\nVas a tener que arreglarla vos."
+
+[node name="Botones" type="VBoxContainer" parent="."]
+offset_left = 36.0
+offset_top = 150.0
+offset_right = 252.0
+offset_bottom = 277.0
+theme_override_constants/separation = 8
+
+[node name="Jugar" type="Button" parent="Botones"]
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+alignment = 0
+text = "Nueva partida"
+
+[node name="Configurar" type="Button" parent="Botones"]
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+alignment = 0
+text = "Configuración"
+
+[node name="Salir" type="Button" parent="Botones"]
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+alignment = 0
+text = "Salir"
+
+[node name="Version" type="Label" parent="."]
+offset_left = 36.0
+offset_top = 326.0
+theme_override_colors/font_color = Color(0.60, 0.70, 0.73, 1)
+theme_override_font_sizes/font_size = 11
+text = "v1.1"
+
+[node name="AjustesPanel" parent="." instance=ExtResource("3")]
+
+[node name="Transicion" type="CanvasLayer" parent="."]
+script = ExtResource("transicion")
