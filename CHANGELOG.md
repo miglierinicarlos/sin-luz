@@ -1,5 +1,11 @@
 # Historial de versiones
 
+## v1.2
+- Nivel 4, túneles subterráneos: oscuridad, agua electrificada, interruptores temporales y plataformas móviles.
+- Araña averiada: persigue en la oscuridad y se frena mientras la alumbra la linterna.
+- Tres puntos de control en el nivel 4.
+- El nivel 3 termina con un nuevo apagón que lleva a los túneles.
+
 ## v1.1
 - Escalones separados de las plataformas altas: desde cualquier punto de los tres niveles se puede volver.
 - Enemigos nuevos: Correcaminos (embiste), Dron (vuela) y Lanzador (tira tuercas).

@@ -10,13 +10,13 @@
 
 En compu con teclado, o en el celular con la pantalla horizontal.
 
-`v1.1` · `Godot 4.8` · `GDScript`
+`v1.2` · `Godot 4.8` · `GDScript`
 
 </div>
 
 ## El juego
 
-Plataformas 2D en pixel art con tres niveles, enemigos con comportamientos distintos, música original en 8 bits y humor cordobés. Total, Electrónica Digital la aprobaste... con 4.
+Plataformas 2D en pixel art con cuatro niveles, enemigos con comportamientos distintos, música original en 8 bits y humor cordobés. Total, Electrónica Digital la aprobaste... con 4.
 
 | | |
 |:---:|:---:|
@@ -25,13 +25,17 @@ Plataformas 2D en pixel art con tres niveles, enemigos con comportamientos disti
 | ![Nivel 2: sala de control con relés y un Correcaminos](docs/nivel-2.png) | ![Nivel 3: turbinas girando](docs/nivel-3.png) |
 | **Nivel 2 · Control:** levantá la perilla de los cuatro relés | **Nivel 3 · Turbinas:** las tres girando a la vez, contra el tiempo |
 
+![Nivel 4: túnel a oscuras con agua electrificada y plataformas colgantes](docs/nivel-4.png)
+
+<p align="center"><b>Nivel 4 · Túneles:</b> solo te queda la linterna</p>
+
 ## Controles
 
 | Acción | Teclado | Celular |
 |---|---|---|
 | Caminar | Flechas ← → | Flechas en pantalla |
 | Saltar | Espacio | SALTAR |
-| Usar (generador, puerta, relés, panel, turbinas) | E | E |
+| Usar (generador, puerta, relés, panel, turbinas, interruptores) | E | E |
 | Golpear con la llave inglesa | X | X |
 | Linterna | F | F |
 | Pausa y volumen | Esc | II |
@@ -46,9 +50,11 @@ Plataformas 2D en pixel art con tres niveles, enemigos con comportamientos disti
 | **Correcaminos** | Si te ve, embiste más rápido de lo que corrés | Avisa con la luz: saltá a tiempo |
 | **Dron** | Vuela y te sigue, subiendo y bajando | Pasá por abajo cuando sube |
 | **Lanzador** | Te apunta y tira tuercas | Saltalas o rompelas con la llave |
+| **Araña** | Te persigue en la oscuridad | Alumbrala: se frena, y ahí pegale |
+| **Agua electrificada** | Quita un corazón y te devuelve al punto de control | Cortá la corriente con un interruptor |
 | **Descarga eléctrica** | Se prende y se apaga en ciclos | Esperá a que se apague |
 
-Tenés tres corazones. Los golpes y las caídas restan uno; si te quedás sin ninguno, volvés al inicio del nivel sin perder lo que ya hiciste (las turbinas, eso sí, siguen corriendo).
+Tenés tres corazones. Los golpes y las caídas restan uno; si te quedás sin ninguno, volvés al inicio del nivel (o al último punto de control, en los túneles) sin perder lo que ya hiciste (las turbinas, eso sí, siguen corriendo).
 
 ## Abrir el proyecto
 
@@ -77,6 +83,7 @@ Para generar la versión web: **Proyecto → Exportar → Web** (el preset ya es
 - ajustes.gd: buses y persistencia de las preferencias de audio.
 - intro.tscn / intro.gd: historia inicial.
 - nivel_03.tscn / nivel_03.gd, turbina.tscn / turbina.gd: sala de turbinas.
+- nivel_04.tscn / nivel_04.gd: túneles. Usa agua.gd, interruptor, plataforma_movil, punto_control, arana y siluetas.gd.
 - final.tscn / final.gd: pantalla final.
 - tactil.gd: controles táctiles (autoload).
 - musica.gd: música de fondo (autoload).
@@ -90,7 +97,7 @@ Para generar la versión web: **Proyecto → Exportar → Web** (el preset ya es
 <details>
 <summary><b>Pruebas automáticas</b></summary>
 
-Son 11 y usan la física y los controles reales del juego. En una de ellas, un jugador automático completa el nivel 3 en los seis órdenes posibles. Desde la carpeta del proyecto, con `godot` en el PATH:
+Son 12 y usan la física y los controles reales del juego. En una de ellas, un jugador automático completa el nivel 3 en los seis órdenes posibles. Desde la carpeta del proyecto, con `godot` en el PATH:
 
 ```bash
 godot --headless --editor --import --quit
@@ -105,6 +112,7 @@ godot --headless --fixed-fps 60 --script res://tests/prueba_turbinas.gd
 godot --headless --script res://tests/prueba_tactil.gd
 godot --headless --fixed-fps 60 --script res://tests/prueba_vuelta.gd
 godot --headless --fixed-fps 60 --script res://tests/prueba_enemigos.gd
+godot --headless --fixed-fps 60 --script res://tests/prueba_tuneles.gd
 ```
 
 En modo headless no se reproduce audio: las pruebas solo verifican que las pistas existan y que se elija la correcta.

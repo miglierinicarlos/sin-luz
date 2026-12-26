@@ -43,7 +43,7 @@ func _adaptar(nivel: Node) -> void:
 	nivel.get_node("HUD/Controles").hide()
 	nivel.get_node("HUD/Pie").hide()
 	var camara: Camera2D = nivel.get_node("Jugador/Camera2D")
-	camara.limit_bottom = PISO_CAMARA
+	camara.limit_bottom = nivel.piso_tactil if "piso_tactil" in nivel else PISO_CAMARA
 	camara.reset_smoothing()
 
 func _input(event: InputEvent) -> void:

@@ -77,10 +77,9 @@ func test() -> void:
 	await frames(1510)
 	if not check(not t1.girando() and not current_scene.completada, "Se frena a los 25 s"): return
 	await recorrer([1, 2, 3])
+	await frames(200)
+	if not check(current_scene.apagon, "Se quema el cable y vuelve el apagon"): return
 	await frames(230)
-	if not check(current_scene.scene_file_path == "res://final.tscn", "Completar lleva a la pantalla final"): return
-	current_scene.get_node("Botones/Menu").pressed.emit()
-	await frames(5)
-	if not check(current_scene.scene_file_path == "res://menu.tscn", "El final vuelve al menu"): return
+	if not check(current_scene.scene_file_path == "res://nivel_04.tscn", "Completar lleva a los tuneles"): return
 	print("TURBINE TESTS PASSED")
 	quit()

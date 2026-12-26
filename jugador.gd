@@ -156,7 +156,11 @@ func recibir_dano(_origen_x: float = 0.0) -> bool:
 		mensaje.emit("¡Cuidado! Perdiste un corazón.")
 	return true
 
-func _caer() -> void:
+## Agua con corriente: duele aunque haya protección, y devuelve al último punto de control.
+func electrocutar() -> void:
+	_caer("¡Electrocutado! El agua tiene corriente.")
+
+func _caer(texto: String = "Caíste: un corazón menos y de vuelta al inicio.") -> void:
 	# La caída cuesta un corazón aunque esté activa la protección temporal.
 	vida -= 1
 	vida_cambiada.emit(vida)
@@ -166,14 +170,14 @@ func _caer() -> void:
 	else:
 		reaparecer()
 		invulnerable = INVULNERABILIDAD
-		mensaje.emit("Caíste: un corazón menos y de vuelta al inicio.")
+		mensaje.emit(texto)
 
 func _derrota() -> void:
 	vida = VIDA_MAX
 	vida_cambiada.emit(vida)
 	reaparecer()
 	invulnerable = INVULNERABILIDAD
-	mensaje.emit("Volvés al inicio con tres corazones.")
+	mensaje.emit("Volvés a empezar con tres corazones.")
 
 func reaparecer() -> void:
 	polvo.clear()
