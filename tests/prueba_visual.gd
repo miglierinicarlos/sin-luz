@@ -57,10 +57,10 @@ func test() -> void:
 	var musica := load("res://assets/audio/musica.wav") as AudioStreamWAV
 	if not check(musica != null and musica.get_length() >= 31.9, "Musica original importada"): return
 	var musica_fondo = root.get_node("Musica")
-	for caso in [["menu", "TRANQUILA"], ["intro", "TRANQUILA"], ["nivel_01", "TRANQUILA"], ["nivel_02", "TRANQUILA"], ["nivel_03", "CUARTETO"], ["nivel_04", "TRANQUILA"], ["final", "CUARTETO"], ["menu", "TRANQUILA"]]:
+	for caso in [["menu", "TRANQUILA"], ["intro", "TRANQUILA"], ["nivel_01", "TRANQUILA"], ["nivel_02", "TRANQUILA"], ["nivel_03", "CUARTETO"], ["nivel_04", "INDUSTRIAL"], ["nivel_05", "INDUSTRIAL"], ["final", "CUARTETO"], ["menu", "TRANQUILA"]]:
 		change_scene_to_file("res://%s.tscn" % caso[0])
 		await frames(5)
-		var esperada: String = musica_fondo.TRANQUILA if caso[1] == "TRANQUILA" else musica_fondo.CUARTETO
+		var esperada: String = {"TRANQUILA": musica_fondo.TRANQUILA, "CUARTETO": musica_fondo.CUARTETO, "INDUSTRIAL": musica_fondo.INDUSTRIAL}[caso[1]]
 		if not check(musica_fondo.pista == esperada and load(esperada) is AudioStreamWAV, "Musica de %s: %s" % caso): return
 	print("VISUAL TESTS PASSED")
 	quit()

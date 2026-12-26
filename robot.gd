@@ -4,6 +4,8 @@ extends Area2D
 @export var rapidez: float = 35.0
 @onready var inicio: float = position.x
 var activo: bool = true
+## Los robots anchos se alcanzan desde un poco más lejos.
+var alcance_extra: float = 0.0
 var direccion: float = 1.0
 var tiempo: float = 0.0
 

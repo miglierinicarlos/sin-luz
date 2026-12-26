@@ -3,8 +3,12 @@ extends Node
 ## y no se corta entre niveles ni en pausa.
 const TRANQUILA := "res://assets/audio/musica.wav"
 const CUARTETO := "res://assets/audio/cuarteto.wav"
-const VOLUMENES := {TRANQUILA: -9.0, CUARTETO: -13.0}
-const CON_CUARTETO := ["res://nivel_03.tscn", "res://final.tscn"]
+const INDUSTRIAL := "res://assets/audio/industrial.wav"
+const VOLUMENES := {TRANQUILA: -9.0, CUARTETO: -13.0, INDUSTRIAL: -15.0}
+const POR_ESCENA := {
+	"res://nivel_03.tscn": CUARTETO, "res://final.tscn": CUARTETO,
+	"res://nivel_04.tscn": INDUSTRIAL, "res://nivel_05.tscn": INDUSTRIAL,
+}
 var reproductor: AudioStreamPlayer
 var pista: String = ""
 var escena: Node
@@ -21,7 +25,7 @@ func _process(_delta: float) -> void:
 	var actual := get_tree().current_scene
 	if actual != null and actual != escena:
 		escena = actual
-		_poner(CUARTETO if actual.scene_file_path in CON_CUARTETO else TRANQUILA)
+		_poner(POR_ESCENA.get(actual.scene_file_path, TRANQUILA))
 
 func _poner(nueva: String) -> void:
 	if nueva == pista:

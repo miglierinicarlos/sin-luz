@@ -132,7 +132,7 @@ func golpear() -> int:
 	var golpes: int = 0
 	for robot in get_tree().get_nodes_in_group("robot"):
 		var d: Vector2 = robot.global_position - global_position
-		if d.x * mirando >= -4.0 and d.x * mirando <= ALCANCE and absf(d.y) < 27.0:
+		if d.x * mirando >= -4.0 and d.x * mirando <= ALCANCE + robot.alcance_extra and absf(d.y) < 27.0:
 			if robot.deshabilitar():
 				golpes += 1
 	for tuerca in get_tree().get_nodes_in_group("proyectil"):

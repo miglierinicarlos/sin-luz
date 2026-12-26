@@ -1,7 +1,8 @@
 extends Node2D
 ## Túneles: agua electrificada, plataformas móviles y arañas que se frenan con la linterna.
 const DISTANCIA := 47.0
-const ESPERA_FINAL := 3.5
+const ESPERA_APAGON := 2.5
+const ESPERA_BOMBEO := 4.0
 const OSCURO := Color(0.17, 0.19, 0.27)
 const CLARO := Color(0.95, 0.98, 1.0)
 ## En táctil la cámara baja más, para que los botones no tapen el canal hondo.
@@ -11,6 +12,7 @@ var piso_tactil: int = 720
 @onready var aviso: Label = $HUD/Aviso
 @onready var fondo_aviso: ColorRect = $HUD/FondoAviso
 var completada: bool = false
+var apagon: bool = false
 var aviso_restante: float = 0.0
 var control: int = -1
 
@@ -30,8 +32,8 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	aviso_restante = maxf(0.0, aviso_restante - delta)
 	if completada:
-		$Oscuridad.color = $Oscuridad.color.lerp(CLARO, minf(1.0, delta * 2.0))
-		aviso.text = "¡Cable reparado! · Ahora sí, volvió la luz"
+		$Oscuridad.color = $Oscuridad.color.lerp(OSCURO if apagon else CLARO, minf(1.0, delta * 2.0))
+		aviso.text = "Sin bomba no hay luz. Y la bomba está bajo el agua." if apagon else "¡Cable reparado! · Ahora sí, volvió la luz"
 	elif aviso_restante <= 0.0:
 		var cercano := _interruptor_cercano()
 		if cercano != null:
@@ -100,10 +102,17 @@ func _completar() -> void:
 	$HUD/Objetivo.modulate = Color(0.59, 0.95, 0.72)
 	$Sonido.efecto("puerta", -3.0)
 	# El tween pertenece al nivel: respeta la pausa y se cancela si se vuelve al menú.
-	create_tween().tween_callback(_ir_al_final).set_delay(ESPERA_FINAL)
+	create_tween().tween_callback(_apagon).set_delay(ESPERA_APAGON)
 
-func _ir_al_final() -> void:
-	get_tree().change_scene_to_file("res://final.tscn")
+func _apagon() -> void:
+	apagon = true
+	$HUD/Objetivo.text = "FALTA LA BOMBA"
+	$HUD/Objetivo.modulate = Color(1.0, 0.67, 0.41)
+	$Sonido.efecto("puerta", 0.0)
+	create_tween().tween_callback(_ir_al_bombeo).set_delay(ESPERA_BOMBEO)
+
+func _ir_al_bombeo() -> void:
+	get_tree().change_scene_to_file("res://nivel_05.tscn")
 
 func _vida(v: int) -> void:
 	for i in range(3):

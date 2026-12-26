@@ -1,5 +1,13 @@
 # Historial de versiones
 
+## v1.3
+- Nivel 5, estación de bombeo: dos bombas bajan el agua por etapas y descubren caminos nuevos.
+- Jefe Centinela EPAC-04: blindado de frente, se queda mareado al chocar y se le pega por atrás.
+- La red vuelve por sectores y un ascensor sale a la calle.
+- Música industrial original en 8 bits y goteos con eco en los niveles 4 y 5.
+- El nivel 4 termina con otro apagón que lleva a la estación de bombeo.
+- Corregido: el Correcaminos quedaba temblando en el lugar; ahora patrulla y embiste de verdad.
+
 ## v1.2
 - Nivel 4, túneles subterráneos: oscuridad, agua electrificada, interruptores temporales y plataformas móviles.
 - Araña averiada: persigue en la oscuridad y se frena mientras la alumbra la linterna.

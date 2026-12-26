@@ -27,6 +27,14 @@ func test() -> void:
 	var dron = current_scene.get_node("Robots/Robot01")
 	var rapido = current_scene.get_node("Robots/Robot02")
 	var lanzador = current_scene.get_node("Robots/Robot03")
+	# Correcaminos: patrulla de punta a punta sin trabarse.
+	var x_min := INF
+	var x_max := -INF
+	for i in range(600):
+		await physics_frame
+		x_min = minf(x_min, rapido.position.x)
+		x_max = maxf(x_max, rapido.position.x)
+	if not check(x_max - x_min > rapido.amplitud, "Correcaminos patrulla su zona"): return
 	# Correcaminos: avisa y despues supera la velocidad del jugador.
 	poner(rapido.position.x - 120.0)
 	await frames(3)

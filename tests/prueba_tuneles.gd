@@ -143,10 +143,9 @@ func test() -> void:
 	p.position = Vector2(2320, 515)
 	await frames(5)
 	if not check(n.interactuar() and n.completada and not n.get_node("Aguas/Fosa").con_corriente(), "El tablero completa el nivel"): return
-	await frames(230)
-	if not check(current_scene.scene_file_path == "res://final.tscn", "Completar lleva a la pantalla final"): return
-	current_scene.get_node("Botones/Menu").pressed.emit()
-	await frames(5)
-	if not check(current_scene.scene_file_path == "res://menu.tscn", "El final vuelve al menu"): return
+	await frames(170)
+	if not check(n.apagon, "Falta la bomba y vuelve el apagon"): return
+	await frames(260)
+	if not check(current_scene.scene_file_path == "res://nivel_05.tscn", "Completar lleva a la estacion de bombeo"): return
 	print("TUNNEL TESTS PASSED")
 	quit()

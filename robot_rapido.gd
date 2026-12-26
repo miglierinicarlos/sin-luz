@@ -34,7 +34,7 @@ func _physics_process(delta: float) -> void:
 			presentar("¡Un Correcaminos! Embiste cuando te ve.")
 	var destino := position.x + velocidad * direccion * delta
 	position.x = clampf(destino, inicio - amplitud, inicio + amplitud)
-	if destino != position.x:
+	if absf(destino - inicio) >= amplitud and (destino - inicio) * direccion > 0.0:
 		if carrera > 0.0:
 			descanso = DESCANSO
 		carrera = 0.0
