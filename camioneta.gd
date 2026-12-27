@@ -3,6 +3,8 @@ extends Node2D
 const BASE := Vector2(48, -16)
 const CHOFER := Vector2(-28, -46)
 const LETRA := 13
+## Corre el globo para que no lo tape la grúa cuando está levantada.
+@export var corrimiento: float = -14.0
 var frase: String = ""
 
 func _ready() -> void:
@@ -23,7 +25,7 @@ func _draw() -> void:
 	var ancho := 0.0
 	for linea in lineas:
 		ancho = maxf(ancho, fuente.get_string_size(linea, HORIZONTAL_ALIGNMENT_LEFT, -1, LETRA).x)
-	var caja := Rect2(CHOFER.x - ancho / 2.0 - 23.0, CHOFER.y - 30.0 - lineas.size() * 17.0, ancho + 18.0, lineas.size() * 17.0 + 8.0)
+	var caja := Rect2(CHOFER.x - ancho / 2.0 - 9.0 + corrimiento, CHOFER.y - 30.0 - lineas.size() * 17.0, ancho + 18.0, lineas.size() * 17.0 + 8.0)
 	draw_rect(caja.grow(2.0), Color("#1b2230"))
 	draw_rect(caja, Color("#f7f4e6"))
 	draw_colored_polygon(PackedVector2Array([Vector2(CHOFER.x - 6, caja.end.y), Vector2(CHOFER.x + 6, caja.end.y), CHOFER + Vector2(0, 4)]), Color("#f7f4e6"))

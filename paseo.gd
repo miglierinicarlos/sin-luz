@@ -5,12 +5,12 @@ const RAPIDEZ := 74.0
 const PISO := 296.0
 const LLEGADA := 1640.0
 const FRENADO := 150.0
-## Textura, posición en el recorrido, corrimiento, nombre y frase del chofer.
+## Textura, posición en el recorrido, corrimiento, nombre, frase del chofer y cuánto antes se enciende.
 const LUGARES := [
-	["hombre", 400.0, 0.0, "El Hombre Urbano", "Mirá, ese también|va apurado."],
-	["arco", 960.0, 0.0, "Arco de Córdoba", "Agachate, que con el|balde no pasamos."],
-	["catedral", LLEGADA, 60.0, "La Catedral", "Y pensar que te|sacaste un 4."],
-	["letras", LLEGADA, -190.0, "", ""],
+	["hombre", 400.0, 0.0, "El Hombre Urbano", "Mirá, ese también|va apurado.", 215.0],
+	["arco", 960.0, 0.0, "Arco de Córdoba", "Agachate, que con el|balde no pasamos.", 125.0],
+	["catedral", LLEGADA, 60.0, "La Catedral", "Y pensar que te|sacaste un 4.", 125.0],
+	["letras", LLEGADA, -190.0, "", "", 125.0],
 ]
 @onready var camioneta: Node2D = $Camioneta
 @onready var balde: Node2D = $Camioneta/Balde
@@ -44,10 +44,10 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	tiempo += delta
-	var rapidez := RAPIDEZ * clampf((LLEGADA - recorrido) / FRENADO, 0.06, 1.0)
+	var rapidez := RAPIDEZ * clampf((LLEGADA - recorrido) / FRENADO, 0.12, 1.0)
 	recorrido = minf(LLEGADA, recorrido + rapidez * delta)
 	for i in range(LUGARES.size()):
-		if recorrido > LUGARES[i][1] - 125.0:
+		if recorrido > LUGARES[i][1] - LUGARES[i][5]:
 			luces[i] = minf(1.0, luces[i] + delta * 0.9)
 	_hablar()
 	if not llego:
@@ -63,7 +63,7 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 func _hablar() -> void:
-	if dichos < 3 and recorrido > LUGARES[dichos][1] - 150.0:
+	if dichos < 3 and recorrido > LUGARES[dichos][1] - LUGARES[dichos][5] - 25.0:
 		var lugar: Array = LUGARES[dichos]
 		dichos += 1
 		camioneta.decir(lugar[4])
@@ -176,7 +176,8 @@ func _dibujar_calle() -> void:
 	# Farolas: se prenden cuando pasa la camioneta.
 	for k in range(-2, 12):
 		var x := roundf(_en_pantalla(k * 190.0 + 105.0))
-		if x < -40.0 or x > 680.0:
+		# La número 9 taparía las letras.
+		if k == 9 or x < -40.0 or x > 680.0:
 			continue
 		var luz := smoothstep(290.0, 360.0, x) if not llego else 1.0
 		draw_rect(Rect2(x, PISO - 118, 3, 114), Color("#12162a"))
