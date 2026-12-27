@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://sobrecarga.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/luz_radial.png" id="3"]
+
+[sub_resource type="RectangleShape2D" id="rect"]
+size = Vector2(50, 50)
+
+[node name="Sobrecarga" type="Area2D" groups=["robot"]]
+collision_layer = 0
+collision_mask = 1
+z_index = 3
+script = ExtResource("1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("rect")
+
+[node name="Luz" type="PointLight2D" parent="."]
+texture = ExtResource("3")
+texture_scale = 1.6
+color = Color(0.55, 0.82, 1, 1)
+energy = 0.55

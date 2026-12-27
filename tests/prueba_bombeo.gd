@@ -152,9 +152,6 @@ func test() -> void:
 	await ir_a(2355)
 	if not check(n.interactuar(), "El ascensor arranca"): return
 	await frames(215)
-	if not check(current_scene.scene_file_path == "res://final.tscn", "El ascensor lleva al final"): return
-	current_scene.get_node("Botones/Menu").pressed.emit()
-	await frames(5)
-	if not check(current_scene.scene_file_path == "res://menu.tscn", "El final vuelve al menu"): return
+	if not check(current_scene.scene_file_path == "res://nivel_06.tscn", "El ascensor lleva a la calle"): return
 	print("PUMP TESTS PASSED")
 	quit()

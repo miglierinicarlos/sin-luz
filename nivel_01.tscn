@@ -1,5 +1,8 @@
 [gd_scene format=3 uid="uid://cn46c501tg34u"]
 
+[ext_resource type="Script" path="res://efectos.gd" id="efectos"]
+[ext_resource type="Script" path="res://pintada.gd" id="pintada"]
+[ext_resource type="Script" path="res://goteo.gd" id="goteo"]
 [ext_resource type="Texture2D" path="res://assets/logo_epac.png" id="epac"]
 [ext_resource type="PackedScene" uid="uid://ji0gesc1owjf" path="res://jugador.tscn" id="1_c46o4"]
 [ext_resource type="Texture2D" path="res://assets/central.png" id="2_fondo"]
@@ -429,6 +432,28 @@ texture = ExtResource("epac")
 z_index = -9
 position = Vector2(1750, 364)
 texture = ExtResource("epac")
+
+[node name="Efectos" type="Node2D" parent="."]
+script = ExtResource("efectos")
+fugas = PackedVector2Array(116, 420, 546, 420, 1406, 420, 1836, 420)
+cables = PackedVector2Array(978, 372, 1406, 372, 2266, 372)
+
+[node name="Goteo" type="Node2D" parent="."]
+script = ExtResource("goteo")
+
+[node name="Pintada1" type="Node2D" parent="."]
+position = Vector2(705, 418)
+script = ExtResource("pintada")
+texto = "PROHIBIDO PASAR"
+calavera = true
+tinta = Color(1, 0.55, 0.42, 1)
+
+[node name="Pintada2" type="Node2D" parent="."]
+position = Vector2(1326, 414)
+script = ExtResource("pintada")
+texto = "ZONA DE MANTENIMIENTO|(ALGÚN DÍA)"
+calavera = true
+tinta = Color(1, 0.55, 0.42, 1)
 
 [node name="HUD" type="CanvasLayer" parent="."]
 

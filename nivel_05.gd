@@ -164,10 +164,10 @@ func _subir() -> void:
 	var tween := create_tween().set_parallel()
 	tween.tween_property($Ascensor, "position:y", $Ascensor.position.y - 260.0, 3.2)
 	tween.tween_property(jugador, "position:y", jugador.position.y - 260.0, 3.2)
-	tween.chain().tween_callback(_ir_al_final)
+	tween.chain().tween_callback(_ir_a_la_calle)
 
-func _ir_al_final() -> void:
-	get_tree().change_scene_to_file("res://final.tscn")
+func _ir_a_la_calle() -> void:
+	get_tree().change_scene_to_file("res://nivel_06.tscn")
 
 func _vida(v: int) -> void:
 	for i in range(3):

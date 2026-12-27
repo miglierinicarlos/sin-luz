@@ -49,6 +49,12 @@ offset_right = 252.0
 offset_bottom = 277.0
 theme_override_constants/separation = 8
 
+[node name="Continuar" type="Button" parent="Botones"]
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+alignment = 0
+text = "Continuar"
+
 [node name="Jugar" type="Button" parent="Botones"]
 custom_minimum_size = Vector2(0, 34)
 layout_mode = 2
@@ -72,7 +78,13 @@ offset_left = 36.0
 offset_top = 326.0
 theme_override_colors/font_color = Color(0.60, 0.70, 0.73, 1)
 theme_override_font_sizes/font_size = 11
-text = "v1.3"
+text = "v1.5"
+
+[node name="Mejor" type="Label" parent="."]
+offset_left = 80.0
+offset_top = 326.0
+theme_override_colors/font_color = Color(0.94, 0.79, 0.47, 1)
+theme_override_font_sizes/font_size = 11
 
 [node name="AjustesPanel" parent="." instance=ExtResource("3")]
 

@@ -5,13 +5,22 @@ const Estilo = preload("res://estilo_ui.gd")
 func _ready() -> void:
 	get_tree().paused = false
 	theme = Estilo.tema()
+	var partida := get_node("/root/Partida")
+	$Botones/Continuar.visible = partida.hay_partida()
+	$Botones/Continuar.text = "Continuar · Nivel %d" % partida.nivel
+	$Botones/Continuar.pressed.connect(continuar)
+	$Mejor.visible = partida.mejor > 0.0
+	$Mejor.text = "Mejor tiempo: %s" % partida.texto_tiempo(partida.mejor)
 	$Botones/Jugar.pressed.connect(iniciar)
 	$Botones/Configurar.pressed.connect(_abrir_ajustes)
 	$Botones/Salir.pressed.connect(func(): get_tree().quit())
 	ajustes.cerrado.connect(_cerrar_ajustes)
 	# En el navegador no hay ventana que cerrar.
 	$Botones/Salir.visible = not OS.has_feature("web")
-	$Botones/Jugar.grab_focus()
+	($Botones/Continuar if partida.hay_partida() else $Botones/Jugar).grab_focus()
+
+func continuar() -> void:
+	get_tree().change_scene_to_file(get_node("/root/Partida").escena_guardada())
 
 func iniciar() -> void:
 	get_tree().paused = false

@@ -10,13 +10,13 @@
 
 En compu con teclado, o en el celular con la pantalla horizontal.
 
-`v1.3` · `Godot 4.8` · `GDScript`
+`v1.5` · `Godot 4.8` · `GDScript`
 
 </div>
 
 ## El juego
 
-Plataformas 2D en pixel art con cinco niveles, un jefe final, enemigos con comportamientos distintos, música original en 8 bits y humor cordobés. Total, Electrónica Digital la aprobaste... con 4.
+Plataformas 2D en pixel art con seis niveles, dos jefes, enemigos con comportamientos distintos, música original en 8 bits y humor cordobés. Total, Electrónica Digital la aprobaste... con 4.
 
 | | |
 |:---:|:---:|
@@ -33,13 +33,19 @@ Plataformas 2D en pixel art con cinco niveles, un jefe final, enemigos con compo
 
 <p align="center"><b>Nivel 5 · Bombeo:</b> drená el agua y enfrentá al Centinela EPAC-04</p>
 
+![Nivel 6: la Sobrecarga flota sobre el transformador del barrio](docs/nivel-6.png)
+
+<p align="center"><b>Nivel 6 · La calle:</b> la pelea final contra la Sobrecarga</p>
+
+El juego guarda el último nivel, cuenta tu tiempo y tus caídas, y esconde carteles en las paredes que solo se leen con la linterna.
+
 ## Controles
 
 | Acción | Teclado | Celular |
 |---|---|---|
 | Caminar | Flechas ← → | Flechas en pantalla |
 | Saltar | Espacio | SALTAR |
-| Usar (generador, puerta, relés, panel, turbinas, interruptores, bombas, ascensor) | E | E |
+| Usar (generador, puerta, relés, panel, turbinas, interruptores, bombas, ascensor, térmicas) | E | E |
 | Golpear con la llave inglesa | X | X |
 | Linterna | F | F |
 | Pausa y volumen | Esc | II |
@@ -56,6 +62,7 @@ Plataformas 2D en pixel art con cinco niveles, un jefe final, enemigos con compo
 | **Lanzador** | Te apunta y tira tuercas | Saltalas o rompelas con la llave |
 | **Araña** | Te persigue en la oscuridad | Alumbrala: se frena, y ahí pegale |
 | **Centinela EPAC-04** | Jefe blindado: embiste de punta a punta | Saltalo, dejá que choque y pegale por atrás. Tres veces |
+| **Sobrecarga** | Jefe final: tira rayos y descargas por el piso | Bajá la térmica encendida y pegale mientras está aturdida. Tres veces |
 | **Agua electrificada** | Quita un corazón y te devuelve al punto de control | Cortá la corriente con un interruptor o drenala con una bomba |
 | **Descarga eléctrica** | Se prende y se apaga en ciclos | Esperá a que se apague |
 
@@ -90,6 +97,10 @@ Para generar la versión web: **Proyecto → Exportar → Web** (el preset ya es
 - nivel_03.tscn / nivel_03.gd, turbina.tscn / turbina.gd: sala de turbinas.
 - nivel_04.tscn / nivel_04.gd: túneles. Usa agua.gd, interruptor, plataforma_movil, punto_control, arana y siluetas.gd.
 - nivel_05.tscn / nivel_05.gd: estación de bombeo. Usa bomba, centinela, ascensor, lampara y goteo.gd.
+- nivel_06.tscn / nivel_06.gd: la calle. Usa sobrecarga, termica, camioneta.gd (la despedida), rayo.gd y chispa_piso.gd.
+- paseo.tscn / paseo.gd: el paseo final por Córdoba.
+- partida.gd: autoload que guarda el nivel, el tiempo y las caídas.
+- efectos.gd, goteo.gd y pintada.gd: vapor, chispas, goteras y mensajes ocultos.
 - final.tscn / final.gd: pantalla final.
 - tactil.gd: controles táctiles (autoload).
 - musica.gd: música de fondo (autoload).
@@ -103,7 +114,7 @@ Para generar la versión web: **Proyecto → Exportar → Web** (el preset ya es
 <details>
 <summary><b>Pruebas automáticas</b></summary>
 
-Son 13 y usan la física y los controles reales del juego. En una de ellas, un jugador automático completa el nivel 3 en los seis órdenes posibles. Desde la carpeta del proyecto, con `godot` en el PATH:
+Son 14 y usan la física y los controles reales del juego. En una de ellas, un jugador automático completa el nivel 3 en los seis órdenes posibles. Desde la carpeta del proyecto, con `godot` en el PATH:
 
 ```bash
 godot --headless --editor --import --quit
@@ -120,6 +131,7 @@ godot --headless --fixed-fps 60 --script res://tests/prueba_vuelta.gd
 godot --headless --fixed-fps 60 --script res://tests/prueba_enemigos.gd
 godot --headless --fixed-fps 60 --script res://tests/prueba_tuneles.gd
 godot --headless --fixed-fps 60 --script res://tests/prueba_bombeo.gd
+godot --headless --fixed-fps 60 --script res://tests/prueba_sobrecarga.gd
 ```
 
 En modo headless no se reproduce audio: las pruebas solo verifican que las pistas existan y que se elija la correcta.

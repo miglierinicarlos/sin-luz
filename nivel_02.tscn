@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://efectos.gd" id="efectos"]
+[ext_resource type="Script" path="res://goteo.gd" id="goteo"]
 [ext_resource type="PackedScene" path="res://robot_rapido.tscn" id="r_rapido"]
 [ext_resource type="PackedScene" path="res://robot_dron.tscn" id="r_dron"]
 [ext_resource type="PackedScene" path="res://robot_lanzador.tscn" id="r_lanzador"]
@@ -225,6 +227,14 @@ z_index = -9
 position = Vector2(1700, 364)
 texture = ExtResource("epac")
 modulate = Color(0.72, 0.78, 0.76, 1)
+
+[node name="Efectos" type="Node2D" parent="."]
+script = ExtResource("efectos")
+fugas = PackedVector2Array(140, 392, 1212, 425, 1830, 392)
+cables = PackedVector2Array(680, 392, 1400, 392)
+
+[node name="Goteo" type="Node2D" parent="."]
+script = ExtResource("goteo")
 
 [node name="HUD" type="CanvasLayer" parent="."]
 

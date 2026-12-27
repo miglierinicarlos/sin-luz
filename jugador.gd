@@ -11,6 +11,9 @@ var espera_golpe: float = 0.0
 var animacion_golpe: float = 0.0
 var espera_paso: float = 0.0
 var mirando: float = 1.0
+## En las escenas guiadas camina solo hacia donde indica rumbo.
+var guiado: bool = false
+var rumbo: float = 0.0
 
 const VELOCIDAD = 160.0
 const SALTO = -335.0
@@ -41,7 +44,7 @@ func _physics_process(delta: float) -> void:
 		tiempo_coyote = maxf(0.0, tiempo_coyote - delta)
 		velocity.y += GRAVEDAD * delta
 
-	if Input.is_action_just_pressed("ui_accept"):
+	if Input.is_action_just_pressed("ui_accept") and not guiado:
 		tiempo_salto = BUFFER_SALTO
 	else:
 		tiempo_salto = maxf(0.0, tiempo_salto - delta)
@@ -52,7 +55,7 @@ func _physics_process(delta: float) -> void:
 		tiempo_coyote = 0.0
 		tiempo_salto = 0.0
 
-	var direccion := Input.get_axis("ui_left", "ui_right")
+	var direccion := rumbo if guiado else Input.get_axis("ui_left", "ui_right")
 	velocity.x = direccion * VELOCIDAD
 	move_and_slide()
 	_animar(delta, direccion)
@@ -151,6 +154,7 @@ func recibir_dano(_origen_x: float = 0.0) -> bool:
 	vida_cambiada.emit(vida)
 	_sfx("dano", -3.0)
 	if vida <= 0:
+		_contar_caida()
 		_derrota()
 	else:
 		mensaje.emit("¡Cuidado! Perdiste un corazón.")
@@ -161,6 +165,7 @@ func electrocutar() -> void:
 	_caer("¡Electrocutado! El agua tiene corriente.")
 
 func _caer(texto: String = "Caíste: un corazón menos y de vuelta al inicio.") -> void:
+	_contar_caida()
 	# La caída cuesta un corazón aunque esté activa la protección temporal.
 	vida -= 1
 	vida_cambiada.emit(vida)
@@ -171,6 +176,9 @@ func _caer(texto: String = "Caíste: un corazón menos y de vuelta al inicio.") 
 		reaparecer()
 		invulnerable = INVULNERABILIDAD
 		mensaje.emit(texto)
+
+func _contar_caida() -> void:
+	get_node("/root/Partida").caidas += 1
 
 func _derrota() -> void:
 	vida = VIDA_MAX

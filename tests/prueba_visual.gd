@@ -57,10 +57,25 @@ func test() -> void:
 	var musica := load("res://assets/audio/musica.wav") as AudioStreamWAV
 	if not check(musica != null and musica.get_length() >= 31.9, "Musica original importada"): return
 	var musica_fondo = root.get_node("Musica")
-	for caso in [["menu", "TRANQUILA"], ["intro", "TRANQUILA"], ["nivel_01", "TRANQUILA"], ["nivel_02", "TRANQUILA"], ["nivel_03", "CUARTETO"], ["nivel_04", "INDUSTRIAL"], ["nivel_05", "INDUSTRIAL"], ["final", "CUARTETO"], ["menu", "TRANQUILA"]]:
+	for caso in [["menu", "TRANQUILA"], ["intro", "TRANQUILA"], ["nivel_01", "TRANQUILA"], ["nivel_02", "TRANQUILA"], ["nivel_03", "CUARTETO"], ["nivel_04", "INDUSTRIAL"], ["nivel_05", "INDUSTRIAL"], ["nivel_06", "INDUSTRIAL"], ["paseo", "CUARTETO"], ["final", "CUARTETO"], ["menu", "TRANQUILA"]]:
 		change_scene_to_file("res://%s.tscn" % caso[0])
 		await frames(5)
 		var esperada: String = {"TRANQUILA": musica_fondo.TRANQUILA, "CUARTETO": musica_fondo.CUARTETO, "INDUSTRIAL": musica_fondo.INDUSTRIAL}[caso[1]]
 		if not check(musica_fondo.pista == esperada and load(esperada) is AudioStreamWAV, "Musica de %s: %s" % caso): return
+	# Cada pintada aparece con la linterna y se borra sin ella.
+	for i in [1, 4]:
+		change_scene_to_file("res://nivel_0%d.tscn" % i)
+		await frames(20)
+		var jugador = current_scene.get_node("Jugador")
+		jugador.set_physics_process(false)
+		for nombre in ["Pintada1", "Pintada2"]:
+			var pintada = current_scene.get_node(nombre)
+			jugador.position = Vector2(pintada.position.x - 80.0, 515.0)
+			jugador.mirando = 1.0
+			jugador.get_node("Linterna").show()
+			await frames(2)
+			var con_luz: bool = pintada.alumbrada()
+			jugador.get_node("Linterna").hide()
+			if not check(con_luz and not pintada.alumbrada(), "Nivel %d: %s depende de la linterna" % [i, nombre]): return
 	print("VISUAL TESTS PASSED")
 	quit()

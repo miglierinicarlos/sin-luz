@@ -6,8 +6,8 @@ const CUARTETO := "res://assets/audio/cuarteto.wav"
 const INDUSTRIAL := "res://assets/audio/industrial.wav"
 const VOLUMENES := {TRANQUILA: -9.0, CUARTETO: -13.0, INDUSTRIAL: -15.0}
 const POR_ESCENA := {
-	"res://nivel_03.tscn": CUARTETO, "res://final.tscn": CUARTETO,
-	"res://nivel_04.tscn": INDUSTRIAL, "res://nivel_05.tscn": INDUSTRIAL,
+	"res://nivel_03.tscn": CUARTETO, "res://final.tscn": CUARTETO, "res://paseo.tscn": CUARTETO,
+	"res://nivel_04.tscn": INDUSTRIAL, "res://nivel_05.tscn": INDUSTRIAL, "res://nivel_06.tscn": INDUSTRIAL,
 }
 var reproductor: AudioStreamPlayer
 var pista: String = ""
@@ -26,6 +26,9 @@ func _process(_delta: float) -> void:
 	if actual != null and actual != escena:
 		escena = actual
 		_poner(POR_ESCENA.get(actual.scene_file_path, TRANQUILA))
+		# La pelea final usa la misma pista, más acelerada.
+		if reproductor != null:
+			reproductor.pitch_scale = 1.15 if actual.scene_file_path == "res://nivel_06.tscn" else 1.0
 
 func _poner(nueva: String) -> void:
 	if nueva == pista:

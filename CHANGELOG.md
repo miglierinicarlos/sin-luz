@@ -1,5 +1,16 @@
 # Historial de versiones
 
+## v1.5
+- Paseo final en el balde por Córdoba de noche: el Hombre Urbano, el Arco y la Catedral se iluminan al pasar.
+
+## v1.4
+- Nivel 6, la calle: pelea final contra la Sobrecarga, el transformador del barrio. Las ventanas se encienden al ganarle.
+- Continuar en el menú: el juego recuerda el último nivel.
+- La pantalla final muestra el tiempo y las caídas; el menú, el mejor tiempo.
+- Despedida: la camioneta de EPAC llega cuando ya está todo arreglado y se lleva al protagonista en el balde.
+- Carteles ocultos en los niveles 1 y 4: solo aparecen con la linterna.
+- Vapor en las válvulas, chispas en los cables rotos y goteras con salpicadura.
+
 ## v1.3
 - Nivel 5, estación de bombeo: dos bombas bajan el agua por etapas y descubren caminos nuevos.
 - Jefe Centinela EPAC-04: blindado de frente, se queda mareado al chocar y se le pega por atrás.

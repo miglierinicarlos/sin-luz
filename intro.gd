@@ -50,6 +50,7 @@ func empezar() -> void:
 	if terminando:
 		return
 	terminando = true
+	get_node("/root/Partida").nueva()
 	get_tree().change_scene_to_file(DESTINO)
 
 func _unhandled_input(event: InputEvent) -> void:
